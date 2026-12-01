@@ -10,7 +10,6 @@ void main() {
 class ShubexApp extends StatelessWidget {
   const ShubexApp({super.key});
 
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(

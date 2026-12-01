@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
@@ -6,37 +5,26 @@ class AppTheme {
   AppTheme._();
 
   // Light theme
-  static ThemeData get lightTheme => _buildTheme(
-    isDark: false,
-  );
+  static ThemeData get lightTheme => _buildTheme(isDark: false);
 
   // Dark theme
-  static ThemeData get darkTheme => _buildTheme(
-    isDark: true,
-  );
+  static ThemeData get darkTheme => _buildTheme(isDark: true);
 
   // Common theme builder
-  static ThemeData _buildTheme({
-    required bool isDark,
-  }) {
-    final brightness =
-    isDark ? Brightness.dark : Brightness.light;
+  static ThemeData _buildTheme({required bool isDark}) {
+    final brightness = isDark ? Brightness.dark : Brightness.light;
 
     final background = isDark
         ? AppColors.darkBackground
         : AppColors.lightBackground;
 
-    final surface = isDark
-        ? AppColors.darkSurface
-        : AppColors.lightSurface;
+    final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
 
     final surfaceSecondary = isDark
         ? AppColors.darkSurfaceSecondary
         : AppColors.lightSurfaceSecondary;
 
-    final accent = isDark
-        ? AppColors.darkAccent
-        : AppColors.lightAccent;
+    final accent = isDark ? AppColors.darkAccent : AppColors.lightAccent;
 
     final textPrimary = isDark
         ? AppColors.darkTextPrimary
@@ -46,24 +34,16 @@ class AppTheme {
         ? AppColors.darkTextSecondary
         : AppColors.lightTextSecondary;
 
-    final border = isDark
-        ? AppColors.darkBorder
-        : AppColors.lightBorder;
+    final border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
 
-    final selected = isDark
-        ? AppColors.darkSelected
-        : AppColors.lightSelected;
+    final selected = isDark ? AppColors.darkSelected : AppColors.lightSelected;
 
-    final negative = isDark
-        ? AppColors.darkNegative
-        : AppColors.lightNegative;
+    final negative = isDark ? AppColors.darkNegative : AppColors.lightNegative;
 
     final colorScheme = ColorScheme(
       brightness: brightness,
       primary: accent,
-      onPrimary: isDark
-          ? AppColors.darkBackground
-          : AppColors.white,
+      onPrimary: isDark ? AppColors.darkBackground : AppColors.white,
       secondary: AppColors.primary,
       onSecondary: AppColors.white,
       primaryContainer: selected,
@@ -75,9 +55,7 @@ class AppTheme {
       onSurfaceVariant: textSecondary,
       surfaceContainerHighest: surfaceSecondary,
       error: negative,
-      onError: isDark
-          ? AppColors.darkBackground
-          : AppColors.white,
+      onError: isDark ? AppColors.darkBackground : AppColors.white,
       outline: border,
       outlineVariant: border,
     );
@@ -113,9 +91,7 @@ class AppTheme {
           fontWeight: FontWeight.w700,
           letterSpacing: -0.5,
         ),
-        iconTheme: IconThemeData(
-          color: textPrimary,
-        ),
+        iconTheme: IconThemeData(color: textPrimary),
       ),
 
       // Cards
@@ -137,14 +113,8 @@ class AppTheme {
           foregroundColor: AppColors.white,
           elevation: 0,
           minimumSize: const Size(0, 48),
-          padding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 14,
-          ),
-          textStyle: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
@@ -179,9 +149,7 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: accent,
-          textStyle: const TextStyle(
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
         ),
       ),
 
@@ -189,13 +157,8 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surfaceSecondary,
-        hintStyle: TextStyle(
-          color: textSecondary,
-          fontSize: 14,
-        ),
-        labelStyle: TextStyle(
-          color: textSecondary,
-        ),
+        hintStyle: TextStyle(color: textSecondary, fontSize: 14),
+        labelStyle: TextStyle(color: textSecondary),
         prefixIconColor: textSecondary,
         suffixIconColor: textSecondary,
         contentPadding: const EdgeInsets.symmetric(
@@ -212,10 +175,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(
-            color: accent,
-            width: 1.5,
-          ),
+          borderSide: BorderSide(color: accent, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -223,10 +183,7 @@ class AppTheme {
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(
-            color: negative,
-            width: 1.5,
-          ),
+          borderSide: BorderSide(color: negative, width: 1.5),
         ),
       ),
 
@@ -237,56 +194,38 @@ class AppTheme {
         indicatorColor: selected,
         elevation: 0,
         height: 72,
-        labelBehavior:
-        NavigationDestinationLabelBehavior.alwaysShow,
-        iconTheme: WidgetStateProperty.resolveWith(
-              (states) {
-            final isSelected =
-            states.contains(WidgetState.selected);
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final isSelected = states.contains(WidgetState.selected);
 
-            return IconThemeData(
-              color: isSelected ? accent : textSecondary,
-              size: 24,
-            );
-          },
-        ),
-        labelTextStyle: WidgetStateProperty.resolveWith(
-              (states) {
-            final isSelected =
-            states.contains(WidgetState.selected);
+          return IconThemeData(
+            color: isSelected ? accent : textSecondary,
+            size: 24,
+          );
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final isSelected = states.contains(WidgetState.selected);
 
-            return TextStyle(
-              color: isSelected ? accent : textSecondary,
-              fontSize: 12,
-              fontWeight: isSelected
-                  ? FontWeight.w600
-                  : FontWeight.w400,
-            );
-          },
-        ),
+          return TextStyle(
+            color: isSelected ? accent : textSecondary,
+            fontSize: 12,
+            fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+          );
+        }),
       ),
 
       // Icons
-      iconTheme: IconThemeData(
-        color: textPrimary,
-        size: 24,
-      ),
+      iconTheme: IconThemeData(color: textPrimary, size: 24),
 
       // Dividers
-      dividerTheme: DividerThemeData(
-        color: border,
-        thickness: 1,
-        space: 1,
-      ),
+      dividerTheme: DividerThemeData(color: border, thickness: 1, space: 1),
 
       // Dialogs
       dialogTheme: DialogThemeData(
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
 
       // Bottom sheets
@@ -296,22 +235,16 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(24),
-          ),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
       ),
 
       // Snackbars
       snackBarTheme: SnackBarThemeData(
         backgroundColor: surfaceSecondary,
-        contentTextStyle: TextStyle(
-          color: textPrimary,
-        ),
+        contentTextStyle: TextStyle(color: textPrimary),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
 
       // Text selection

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shubex/features/holdings/presentation/pages/holding_page.dart';
@@ -18,8 +17,7 @@ class AppRouter {
   static const String trade = '/trade';
   static const String holdings = '/holdings';
 
-  static final rootNavigatorKey =
-  GlobalKey<NavigatorState>();
+  static final rootNavigatorKey = GlobalKey<NavigatorState>();
 
   static final router = GoRouter(
     navigatorKey: rootNavigatorKey,
@@ -29,9 +27,7 @@ class AppRouter {
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return MainShell(
-            navigationShell: navigationShell,
-          );
+          return MainShell(navigationShell: navigationShell);
         },
 
         branches: [

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class HoldingsPage extends StatelessWidget {
@@ -6,8 +5,6 @@ class HoldingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: Text('Holdings'),
-    );
+    return const Center(child: Text('Holdings'));
   }
 }
