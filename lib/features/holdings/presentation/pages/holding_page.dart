@@ -142,6 +142,13 @@ class _PortfolioSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final totalStyle = textTheme.headlineMedium?.copyWith(
+      fontWeight: FontWeight.w700,
+    );
+    final detailStyle = textTheme.titleMedium?.copyWith(
+      fontWeight: FontWeight.w600,
+    );
     final invested = holdings.values.fold(
       0,
       (total, holding) => total + holding.cost,
@@ -152,27 +159,55 @@ class _PortfolioSummary extends StatelessWidget {
         return total +
             (price == null ? entry.value.cost : price * entry.value.quantity);
       }),
-      builder: (context, current) => Card(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Portfolio', style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 24,
-                runSpacing: 12,
+      builder: (context, current) {
+        final profit = current - invested;
+        final returnPercent = invested == 0 ? 0 : profit * 100 / invested;
+        return SizedBox(
+          width: double.infinity,
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _Metric('Invested', rupees(invested)),
-                  _Metric('Current value', rupees(current)),
-                  _Profit(current - invested, invested),
+                  Text('Portfolio', style: textTheme.titleLarge),
+                  const SizedBox(height: 16),
+                  _Metric(
+                    'Current value',
+                    rupees(current),
+                    valueStyle: totalStyle,
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12),
+                    child: Divider(),
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _Metric(
+                          'Total invested',
+                          rupees(invested),
+                          valueStyle: detailStyle,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _Metric(
+                          'Total P&L',
+                          '${rupees(profit, signed: true)} (${percent(returnPercent)})',
+                          color: movementColor(context, profit),
+                          valueStyle: detailStyle,
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
@@ -248,8 +283,9 @@ class _Metric extends StatelessWidget {
   final String label;
   final String value;
   final Color? color;
+  final TextStyle? valueStyle;
 
-  const _Metric(this.label, this.value, {this.color});
+  const _Metric(this.label, this.value, {this.color, this.valueStyle});
 
   @override
   Widget build(BuildContext context) => Column(
@@ -258,7 +294,9 @@ class _Metric extends StatelessWidget {
       Text(label, style: Theme.of(context).textTheme.labelMedium),
       Text(
         value,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: color),
+        style: (valueStyle ?? Theme.of(context).textTheme.bodyMedium)?.copyWith(
+          color: color,
+        ),
       ),
     ],
   );
